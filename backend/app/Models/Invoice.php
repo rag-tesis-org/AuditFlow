@@ -39,4 +39,9 @@ class Invoice extends Model
     {
         return $this->hasMany(Payment::class);
     }
+
+    public function netAmount(): float
+    {
+        return round((float) $this->total_amount - (float) $this->tax_amount, 2);
+    }
 }
