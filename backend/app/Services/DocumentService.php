@@ -47,4 +47,9 @@ class DocumentService
     {
         return $this->documentRepository->getByFile($fileId);
     }
+
+    public function countDocumentsOfType(int $fileId, string $type): int
+    {
+        return Document::where('file_id', $fileId)->where('type', $type)->count();
+    }
 }
