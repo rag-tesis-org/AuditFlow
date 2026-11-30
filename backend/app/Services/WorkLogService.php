@@ -17,6 +17,10 @@ class WorkLogService
 
     public function createWorkLog(array $data): WorkLog
     {
+        if ($data['hours_worked'] > 24) {
+            throw new \InvalidArgumentException('hours_worked cannot exceed 24');
+        }
+
         return $this->workLogRepository->create($data);
     }
 
