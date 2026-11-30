@@ -55,7 +55,7 @@ class FileService
             $status = $data['status'];
 
             // Notify client for specific statuses
-            if (in_array($status, ['completed', 'filed'])) {
+            if (in_array($status, ['completed', 'filed', 'rejected'])) {
                 $client = $file->client;
                 if ($client) {
                     $client->notify(new \App\Notifications\FileStatusUpdated($file, $status));
